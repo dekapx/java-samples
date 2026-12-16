@@ -8,7 +8,7 @@ import java.util.Optional;
 
 public class OptionalConditionalDemo {
     static void main() {
-        double price = Optional.ofNullable(buildEmptyProduct())
+        double price = Optional.ofNullable(buildProductWithDiscountPrice())
                 .map(Product::getPricingDetails)
                 .map(o -> getPrice(o))
                 .map(Price::getAmount)
@@ -19,6 +19,7 @@ public class OptionalConditionalDemo {
     private static Price getPrice(PricingDetails pricingDetails) {
         return Optional.ofNullable(pricingDetails)
                 .map(PricingDetails::getDiscountPrice)
+                .filter(discountPrice -> discountPrice.getAmount() > 0)
                 .orElseGet(() -> pricingDetails.getBasePrice());
     }
 
