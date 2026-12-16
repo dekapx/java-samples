@@ -5,6 +5,7 @@ import com.dekapx.java.optional.model.PricingDetails;
 import com.dekapx.java.optional.model.Product;
 
 import java.util.Optional;
+import java.util.function.Function;
 
 public class OptionalConditionalDemo {
     static void main() {
@@ -25,13 +26,16 @@ public class OptionalConditionalDemo {
         Product product = buildProductWithDiscountPrice();
         double amount = Optional.ofNullable(product)
                 .map(Product::getPricingDetails)
-                .map(pd -> pd.getDiscountPrice() != null
-                        ? pd.getDiscountPrice()
-                        : pd.getBasePrice())
+                .map(priceExtractor)
                 .map(Price::getAmount)
                 .orElse(0.0);
         IO.println("Amount: " + amount);
     }
+
+    private static Function<PricingDetails, Price> priceExtractor =
+            pd -> pd.getDiscountPrice() != null
+                    ? pd.getDiscountPrice()
+                    : pd.getBasePrice();
 
     private static Price getPrice(PricingDetails pricingDetails) {
         return Optional.ofNullable(pricingDetails)
