@@ -8,12 +8,19 @@ import java.util.Optional;
 
 public class OptionalConditionalDemo {
     static void main() {
-        double price = Optional.ofNullable(buildProductWithDiscountPrice())
+        double discountPrice = Optional.ofNullable(buildProductWithDiscountPrice())
                 .map(Product::getPricingDetails)
                 .map(o -> getPrice(o))
                 .map(Price::getAmount)
-                .orElse(0.0);
-        IO.println("Price: " + price);
+                .get();
+        IO.println("Discount Price: " + discountPrice);
+
+        double basePrice = Optional.ofNullable(buildProductWithBasePrice())
+                .map(Product::getPricingDetails)
+                .map(o -> getPrice(o))
+                .map(Price::getAmount)
+                .get();
+        IO.println("Base Price: " + basePrice);
     }
 
     private static Price getPrice(PricingDetails pricingDetails) {
@@ -41,7 +48,7 @@ public class OptionalConditionalDemo {
                 .build();
     }
 
-    private static Product buildProductWithoutDiscountPrice() {
+    private static Product buildProductWithBasePrice() {
         return Product.builder()
                 .id(1L)
                 .name("Product 1")
