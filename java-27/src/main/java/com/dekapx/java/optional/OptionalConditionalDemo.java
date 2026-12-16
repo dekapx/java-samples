@@ -21,6 +21,16 @@ public class OptionalConditionalDemo {
                 .map(Price::getAmount)
                 .get();
         IO.println("Base Price: " + basePrice);
+
+        Product product = buildProductWithDiscountPrice();
+        double amount = Optional.ofNullable(product)
+                .map(Product::getPricingDetails)
+                .map(pd -> pd.getDiscountPrice() != null
+                        ? pd.getDiscountPrice()
+                        : pd.getBasePrice())
+                .map(Price::getAmount)
+                .orElse(0.0);
+        IO.println("Amount: " + amount);
     }
 
     private static Price getPrice(PricingDetails pricingDetails) {
